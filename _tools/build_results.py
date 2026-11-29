@@ -33,7 +33,7 @@ TIMES = {
     '300m':  {'Royal': '42.45', 'Purple': '43.05', 'Orange': '43.56', 'Green': '48.83', 'Yellow': '52.52'},
     '4x200': {'Orange': '1:41.08', 'Green': '1:45.92', 'Royal': '1:49.07', 'Yellow': '1:55.36', 'Purple': '2:03.73'},
 }
-LABEL = {'4x200': '4x200m Relay'}
+LABEL = {'4x200': '4<span class="rs-x">x</span>200m Relay'}   # lowercase x, the way relays are written
 SHORT = {'4x200': 'Relay'}
 
 NAME_OVERRIDES = {'E Hunt': 'E. Hunt'}
@@ -264,7 +264,7 @@ page = f'''<!DOCTYPE html>
             <div class="rs-container">
                 <div class="rs-section-head" data-reveal>
                     <h2 class="rs-section-title">Final Standings</h2>
-                    <p class="rs-section-sub">Events in the order they were drawn. <span class="rs-lead-key">Teal</span> marks the leader. <span class="rs-champ-note">{chip(champ)}Team {champ} wins with {totals[champ]} points.</span></p>
+                    <p class="rs-section-sub">Events in the order they were drawn. <span class="rs-lead-key">Teal</span> <span class="rs-view-text" data-view="running">marks the leader.</span><span class="rs-view-text" data-view="per-event" hidden>marks the top score in each event.</span> <span class="rs-champ-note">{chip(champ)}Team {champ} wins with {totals[champ]} points.</span></p>
                 </div>
                 <div class="rs-toggle" role="group" aria-label="Standings view" data-reveal>
                     <button type="button" class="rs-toggle-btn is-active" data-view="running" aria-pressed="true">Running Total</button>

@@ -5,7 +5,7 @@
 
     /* ---------- Standings toggle ---------- */
     var buttons = document.querySelectorAll('.rs-toggle-btn');
-    var tables = document.querySelectorAll('.rs-standings');
+    var tables = document.querySelectorAll('.rs-standings, .rs-view-text');   // tables and caption text that change with the view
     Array.prototype.forEach.call(buttons, function (btn) {
         btn.addEventListener('click', function () {
             var view = btn.getAttribute('data-view');

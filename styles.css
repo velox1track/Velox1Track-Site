@@ -7526,6 +7526,7 @@ h1, h2, h3, h4 {
 }
 
 .rs-pen-count { text-transform: none; }
+.rs-x { text-transform: none; }   /* 4x200M: lowercase x in the all-caps relay heading */
 
 /* Standings: events as rows, teams as columns */
 .rs-toggle {
