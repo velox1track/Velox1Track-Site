@@ -1,10 +1,13 @@
 """Build a Velox 1 results page (box score + Race Replay) for one meet.
 
-Inputs: the Velox app backup JSON for the meet, plus official times typed in from
-the timing company's PDF (TIMES below). Output: <site>/race-roulette-2-results.html.
-
 Usage (from the website folder):
-    python3 -I _tools/build_results.py "<path to Velox backup .json>" .
+    python3 -I _tools/build_results.py rr2 "<path to Velox backup .json>" .
+    python3 -I _tools/build_results.py rr1 .
+
+rr2 (Oct 17, 2026) reads teams, events, places and penalties from the Velox app backup,
+with official times typed in from the Fast Feet Timing PDF (TIMES_RR2 below).
+rr1 (Aug 1, 2026) was not run in the app, so its results are typed in from the
+Fast Feet PDF in RR1 below.
 
 This folder starts with an underscore, so GitHub Pages does not publish it.
 """
@@ -12,18 +15,11 @@ import html
 import json
 import sys
 
-backup, site = sys.argv[1], sys.argv[2]
-d = json.load(open(backup))
-v = d['history'][0]['division']
-A = {a['id']: a['name'] for a in v['athletes']}
-T = {t['id']: t['color'] for t in v['teams']}
-SCORING = v['format']['scoring']
-PEN = {k: p['points'] for k, p in v['format']['penalties'].items()}
 PEN_LABEL = {'false-start': 'False start', 'lane': 'Lane violation', 'baton': 'Baton violation',
              'obstruction': 'Obstruction', 'selection-clock': 'Selection clock'}
 
 # Official times from Fast Feet Timing PDF (10-17-26 Results Velox 1.pdf), keyed by event then team.
-TIMES = {
+TIMES_RR2 = {
     '600m':  {'Orange': '1:36.60', 'Green': '1:41.82', 'Yellow': '1:49.37', 'Royal': '1:54.96', 'Purple': '2:58.66'},
     '500m':  {'Royal': '1:31.17', 'Green': '1:40.40', 'Yellow': '1:54.69', 'Purple': '2:06.03', 'Orange': '2:11.74'},
     '150m':  {'Orange': '18.21', 'Purple': '19.16', 'Royal': '19.60', 'Yellow': '20.75', 'Green': '21.40'},
@@ -33,10 +29,99 @@ TIMES = {
     '300m':  {'Royal': '42.45', 'Purple': '43.05', 'Orange': '43.56', 'Green': '48.83', 'Yellow': '52.52'},
     '4x200': {'Orange': '1:41.08', 'Green': '1:45.92', 'Royal': '1:49.07', 'Yellow': '1:55.36', 'Purple': '2:03.73'},
 }
+
+# Race Roulette No. 1 (Aug 1, 2026), typed from Fast Feet "Results (2).pdf" in run order.
+# Corrections confirmed by RJ (2026-11-29): TeamBlue = Royal; "TeamPink" Alfred Williams ran for Yellow;
+# "yel, quante" = Quante Walker; "Unknown, Alina" = Alina Varpiotaite; "johnson, tristine" = Tristine Johnson;
+# "JovanDavis, Dominique" = Dominique Davis (same athlete as Oct 17). No penalties were called.
+# DNS/DNF scores as last place. Relay runners were not recorded; 2 relay runners ran no other event.
+RR1_EVENTS = [
+    ('100m', [('Reggie Graham', 'Green', '12.40'), ('Christian Fermin', 'Royal', '13.61'),
+              ('Alfred Williams', 'Yellow', '14.82'), ('Jessica Amofa', 'Orange', '14.84')]),
+    ('800m', [('KaRon White', 'Royal', '2:26.42'), ('Lorenzo Quichocho', 'Orange', '2:30.00'),
+              ('Lillian Mercado', 'Green', '3:58.72'), ('Quante Walker', 'Yellow', '5:53.65')]),
+    ('50m', [('Lauren Evler', 'Royal', '7.52'), ('Jessica Perry', 'Yellow', '7.56'),
+             ('Kristen Akialis', 'Green', '8.07'), ('William Orgertrice', 'Orange', '8.17')]),
+    ('1600m', [('Dominique Davis', 'Orange', '5:58.22'), ('Benaja Denis', 'Green', '6:15.40'),
+               ('KaRon White', 'Royal', '6:16.31'), ('E Hunt', 'Yellow', '6:29.04')]),
+    ('500m', [('Tristan Fite', 'Royal', '1:18.18'), ('Alina Varpiotaite', 'Orange', '1:26.09'),
+              ('Tristine Johnson', 'Green', '1:46.10'), ('Sarah Hartman', 'Yellow', '1:59.07')]),
+    ('300m', [('John Orukpe', 'Yellow', '38.60'), ('Henry Young', 'Green', '39.71'),
+              ('Lorenzo Quichocho', 'Orange', '44.96'), ('Marcus Chambers', 'Royal', 'DNF')]),
+    ('4x200', [(None, 'Royal', '1:46.86'), (None, 'Green', '1:47.67'),
+               (None, 'Orange', '2:02.92'), (None, 'Yellow', '2:03.41')]),
+]
+RR1_RELAY_ONLY_ATHLETES = 2
+
 LABEL = {'4x200': '4<span class="rs-x">x</span>200m Relay'}   # lowercase x, the way relays are written
 SHORT = {'4x200': 'Relay'}
 
 NAME_OVERRIDES = {'E Hunt': 'E. Hunt'}
+
+
+def load_rr2(backup):
+    """Race Roulette No. 2 from the Velox app backup."""
+    d = json.load(open(backup))
+    v = d['history'][0]['division']
+    A = {a['id']: a['name'] for a in v['athletes']}
+    T = {t['id']: t['color'] for t in v['teams']}
+    events = []
+    for e in v['events']:
+        if e.get('dropped'):
+            continue
+        results = []
+        for r in sorted(e['result'], key=lambda r: r['place']):
+            team = T[r['teamId']]
+            results.append({'place': r['place'], 'team': team, 'penalties': r['penalties'],
+                            'runners': [A[x] for x in e['runners'][r['teamId']]],
+                            'time': TIMES_RR2[e['name']][team]})
+        events.append({'name': e['name'], 'relay': bool(e.get('relay')), 'results': results})
+    return {
+        'num': 2, 'date_long': 'October 17, 2026', 'date_short': 'Oct 17, 2026',
+        'teams': [T[t['id']] for t in v['teams']],
+        'scoring': v['format']['scoring'],
+        'penalties': {k: p['points'] for k, p in v['format']['penalties'].items()},
+        'events': events,
+        'n_athletes': len({a for e in v['events'] if not e.get('dropped')
+                           for ids in e['runners'].values() for a in ids}),
+    }
+
+
+def load_rr1():
+    """Race Roulette No. 1 from the typed-in Fast Feet results."""
+    events = []
+    for name, rows in RR1_EVENTS:
+        relay = name == '4x200'
+        results = []
+        for k, (who, team, time) in enumerate(rows, 1):
+            dnf = time in ('DNF', 'DNS')
+            results.append({'place': None if dnf else k, 'mark': time if dnf else None, 'team': team,
+                            'penalties': [], 'runners': [who] if who else None,
+                            'time': time})
+        events.append({'name': name, 'relay': relay, 'results': results})
+    names = {who for _, rows in RR1_EVENTS for who, _, _ in rows if who}
+    return {
+        'num': 1, 'date_long': 'August 1, 2026', 'date_short': 'Aug 1, 2026',
+        'teams': ['Royal', 'Green', 'Orange', 'Yellow'],
+        'scoring': [10, 5, 4, -5],
+        'penalties': None,
+        'events': events,
+        'n_athletes': len(names) + RR1_RELAY_ONLY_ATHLETES,
+    }
+
+
+which = sys.argv[1]
+if which == 'rr2':
+    meet, site = load_rr2(sys.argv[2]), sys.argv[3]
+elif which == 'rr1':
+    meet, site = load_rr1(), sys.argv[2]
+else:
+    sys.exit('first argument must be rr1 or rr2')
+
+SCORING = meet['scoring']
+PEN = meet['penalties'] or {}
+NUM = meet['num']
+DATE_LONG, DATE_SHORT = meet['date_long'], meet['date_short']
 
 
 def short_name(full):
@@ -60,20 +145,23 @@ def chip(team):
     return f'<span class="rs-chip rs-team-{team.lower()}" aria-hidden="true"></span>'
 
 
-events = [e for e in v['events'] if not e.get('dropped')]
-teams = [T[t['id']] for t in v['teams']]
+events = meet['events']
+teams = meet['teams']
 per_event = {t: [] for t in teams}
 event_blocks = []
 leaders = []
 running = {t: 0 for t in teams}
+has_dnf = False
 
 for i, e in enumerate(events, 1):
     name = e['name']
-    is_relay = e.get('relay')
+    is_relay = e['relay']
     rows = []
-    for r in sorted(e['result'], key=lambda r: r['place']):
-        team = T[r['teamId']]
-        base = SCORING[r['place'] - 1]
+    for r in e['results']:
+        team = r['team']
+        # A team that does not start or finish scores last-place points.
+        base = SCORING[r['place'] - 1] if r['place'] else SCORING[len(e['results']) - 1]
+        has_dnf = has_dnf or not r['place']
         pen = sum(PEN[p] for p in r['penalties'])
         pts = base - pen
         per_event[team].append(pts)
@@ -88,13 +176,18 @@ for i, e in enumerate(events, 1):
                 prefix = f'<span class="rs-pen-count">{n}x</span> ' if (p == 'false-start' or n > 1) else ''
                 tags.append(f'<span class="rs-pen">{prefix}{PEN_LABEL[p]} &minus;{PEN[p] * n}</span>')
             note = ' '.join(tags)
-        runners = [short_name(A[x]) for x in e['runners'][r['teamId']]]
-        who = ('<span class="rs-sep">, </span>'.join(f'<span class="rs-runner">{html.escape(n)}</span>' for n in runners)) if is_relay else html.escape(runners[0])
-        time = TIMES[name][team]
+        if r['runners'] is None:   # relay runners not recorded: show the team
+            who, name_team = f'Team {team}', ''
+        else:
+            runners = [short_name(x) for x in r['runners']]
+            who = ('<span class="rs-sep">, </span>'.join(f'<span class="rs-runner">{html.escape(n)}</span>' for n in runners)) if is_relay else html.escape(runners[0])
+            name_team = f'<span class="rs-name-team">{chip(team)}{team}</span>'
+        time = r['time']
+        place = ordinal(r['place']) if r['place'] else r['mark']
         rows.append(
             f'''                    <tr class="{'rs-win' if r['place'] == 1 else ''}">
-                        <td class="rs-place">{ordinal(r['place'])}</td>
-                        <td class="rs-name">{who}<span class="rs-name-team">{chip(team)}{team}</span>{note}</td>
+                        <td class="rs-place">{place}</td>
+                        <td class="rs-name">{who}{name_team}{note}</td>
                         <td class="rs-team">{chip(team)}{team}</td>
                         <td class="rs-time">{time}</td>
                         <td class="rs-pts{' rs-neg' if pts < 0 else ''}">{fmt_pts(pts)}</td>
@@ -102,6 +195,8 @@ for i, e in enumerate(events, 1):
     top = max(running.values())
     leaders.append([t for t in teams if running[t] == top])
     head = 'Team' if is_relay else 'Athlete'
+    if is_relay:
+        head = 'Runners' if e['results'][0]['runners'] is not None else 'Relay Team'
     title = LABEL.get(name, name)
     event_blocks.append(f'''            <div class="rs-event" data-reveal>
                 <div class="rs-event-head">
@@ -110,7 +205,7 @@ for i, e in enumerate(events, 1):
                 </div>
                 <div class="rs-table-wrap">
                 <table class="rs-table">
-                    <thead><tr><th>Place</th><th>{'Runners' if is_relay else head}</th><th>Team</th><th class="rs-time">Time</th><th class="rs-pts">Pts</th></tr></thead>
+                    <thead><tr><th>Place</th><th>{head}</th><th>Team</th><th class="rs-time">Time</th><th class="rs-pts">Pts</th></tr></thead>
                     <tbody>
 {chr(10).join(rows)}
                     </tbody>
@@ -166,7 +261,13 @@ chart_data = {
 }
 
 champ = order[0]
-n_athletes = len({a for e in events for ids in e['runners'].values() for a in ids})
+key_lines = ['                        <p class="rs-key-text">' + ' &nbsp;&bull;&nbsp; '.join(
+    f'{ordinal(k)} ' + (f'+{p}' if p > 0 else f'&minus;{-p}') for k, p in enumerate(SCORING, 1)) + '</p>']
+if PEN:
+    key_lines.append(f'                        <p class="rs-key-text">Penalties: false start &minus;{PEN["false-start"]}. Lane, baton and obstruction violations &minus;{PEN["lane"]}.</p>')
+key_lines.append('                        <p class="rs-key-text">A team that does not start or finish an event scores last-place points.</p>')
+key_lines = '\n'.join(key_lines)
+n_athletes = meet['n_athletes']
 
 page = f'''<!DOCTYPE html>
 <html lang="en">
@@ -180,8 +281,8 @@ page = f'''<!DOCTYPE html>
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Race Roulette No. 2 Results - Velox 1</title>
-    <meta name="description" content="Full results from Velox 1 Race Roulette No. 2 on October 17, 2026 in Atlanta: team standings, event-by-event points and official times.">
+    <title>Race Roulette No. {NUM} Results - Velox 1</title>
+    <meta name="description" content="Full results from Velox 1 Race Roulette No. {NUM} on {DATE_LONG} in Atlanta: team standings, event-by-event points and official times.">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,800;1,800;1,900&family=Roboto:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -215,9 +316,9 @@ page = f'''<!DOCTYPE html>
         <!-- Results header -->
         <section class="rs-hero">
             <div class="rs-container">
-                <a href="schedule.html#race-roulette-2-recap" class="rs-back">&larr; Back to the recap</a>
-                <p class="rs-eyebrow">Final Results &nbsp;&bull;&nbsp; October 17, 2026 &nbsp;&bull;&nbsp; Cheney Stadium, Atlanta, GA</p>
-                <h1 class="rs-title">Race Roulette No. 2</h1>
+                <a href="schedule.html#race-roulette-{NUM}-recap" class="rs-back">&larr; Back to the recap</a>
+                <p class="rs-eyebrow">Final Results &nbsp;&bull;&nbsp; {DATE_LONG} &nbsp;&bull;&nbsp; Cheney Stadium, Atlanta, GA</p>
+                <h1 class="rs-title">Race Roulette No. {NUM}</h1>
                 <div class="rs-stats">
                     <div class="rs-stat"><span class="rs-stat-num">{n_athletes}</span><span class="rs-stat-label">Athletes</span></div>
                     <div class="rs-stat"><span class="rs-stat-num">{len(teams)}</span><span class="rs-stat-label">Teams</span></div>
@@ -253,7 +354,7 @@ page = f'''<!DOCTYPE html>
                             <button class="rr-btn rr-nav" id="rr-next" type="button" aria-label="Next event">&rarr;</button>
                         </div>
                         <div class="rr-steps" id="rr-steps"></div>
-                        <div class="rr-meet">Race Roulette No. 2<br>Oct 17, 2026</div>
+                        <div class="rr-meet">Race Roulette No. {NUM}<br>{DATE_SHORT}</div>
                     </div>
                 </div>
             </div>
@@ -308,8 +409,7 @@ page = f'''<!DOCTYPE html>
                 <div class="rs-key" data-reveal>
                     <div>
                         <h3 class="rs-key-title">How Points Work</h3>
-                        <p class="rs-key-text">1st +{SCORING[0]} &nbsp;&bull;&nbsp; 2nd +{SCORING[1]} &nbsp;&bull;&nbsp; 3rd +{SCORING[2]} &nbsp;&bull;&nbsp; 4th +{SCORING[3]} &nbsp;&bull;&nbsp; 5th &minus;{-SCORING[4]}</p>
-                        <p class="rs-key-text">Penalties: false start &minus;{PEN['false-start']}. Lane, baton and obstruction violations &minus;{PEN['lane']}.</p>
+{key_lines}
                         <p class="rs-key-text"><a href="format.html" class="rs-link">Learn how Race Roulette works</a></p>
                     </div>
                     <div>
@@ -373,5 +473,5 @@ page = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-open(f'{site}/race-roulette-2-results.html', 'w').write(page)
+open(f'{site}/race-roulette-{NUM}-results.html', 'w').write(page)
 print('totals', totals, 'athletes', n_athletes, 'leaders', leaders)
