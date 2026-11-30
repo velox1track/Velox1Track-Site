@@ -31,7 +31,7 @@
                     <a href="format.html" class="nav-link">Format</a>
                     <a href="schedule.html" class="nav-link">Events</a>
                     <a href="contact.html" class="nav-link active">Contact</a>
-                    <button class="nav-cta" type="button" id="nav-stay-updated">Stay Updated</button>
+                    <a href="https://velox-1s-newsletter.beehiiv.com/?utm_source=velox1.com&amp;utm_medium=website&amp;utm_campaign=nav" class="nav-cta" id="nav-stay-updated" target="_blank" rel="noopener noreferrer">Stay Updated</a>
                 </div>
                 <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
                     <div class="hamburger"></div>
@@ -119,22 +119,13 @@
 
                     <div class="contact-social-block">
                         <h4 class="contact-social-heading">Follow Us</h4>
-                        <div class="contact-social-grid">
-                            <a href="https://www.youtube.com/@velox1track" onclick="openSocialApp(event)" class="contact-social-item" rel="noopener noreferrer">
-                                <img src="./images/youtube-new-black.png" alt="YouTube" class="contact-social-icon">
-                                <span class="contact-social-label">YouTube</span>
-                            </a>
+                        <div class="contact-social-grid contact-social-grid--single">
                             <a href="https://www.instagram.com/velox1track/" onclick="openSocialApp(event)" class="contact-social-item" rel="noopener noreferrer">
-                                <img src="./images/instagram-new-black.png" alt="Instagram" class="contact-social-icon">
-                                <span class="contact-social-label">Instagram</span>
-                            </a>
-                            <a href="https://www.tiktok.com/@velox1track" onclick="openSocialApp(event)" class="contact-social-item" rel="noopener noreferrer">
-                                <img src="./images/tiktok-new-black.png" alt="TikTok" class="contact-social-icon">
-                                <span class="contact-social-label">TikTok</span>
-                            </a>
-                            <a href="https://x.com/velox1track" onclick="openSocialApp(event)" class="contact-social-item" rel="noopener noreferrer">
-                                <img src="./images/twitter-new-black.png" alt="X (Twitter)" class="contact-social-icon">
-                                <span class="contact-social-label">X / Twitter</span>
+                                <img src="./images/instagram-new-black.png" alt="" class="contact-social-icon">
+                                <span class="contact-social-text">
+                                    <span class="contact-social-label">Instagram</span>
+                                    <span class="contact-social-handle">@velox1track</span>
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -174,33 +165,6 @@
         </div>
     </footer>
 
-    <!-- Modal for Stay Updated Form -->
-    <div class="modal-overlay" id="stay-updated-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">Be First to Updates</h3>
-                <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p class="modal-subtitle">Get notified about future events and league updates</p>
-                <form class="modal-form" id="modal-stay-updated-form" action="https://formspree.io/f/xrblajqg" method="POST">
-                    <div class="form-group">
-                        <label for="modal-name" class="form-label">Name</label>
-                        <input type="text" id="modal-name" name="name" class="form-input" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="modal-email" class="form-label">Email</label>
-                        <input type="email" id="modal-email" name="email" class="form-input" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="modal-zipcode" class="form-label">Zip Code <span class="field-optional">(Optional)</span></label>
-                        <input type="text" id="modal-zipcode" name="zipcode" class="form-input" placeholder="Your Zip Code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5">
-                    </div>
-                    <button type="submit" class="modal-submit-button">Stay Updated</button>
-                </form>
-            </div>
-        </div>
-    </div>
 
     <script src="Script.js"></script>
 </body>

@@ -264,7 +264,7 @@ champ = order[0]
 key_lines = ['                        <p class="rs-key-text">' + ' &nbsp;&bull;&nbsp; '.join(
     f'{ordinal(k)} ' + (f'+{p}' if p > 0 else f'&minus;{-p}') for k, p in enumerate(SCORING, 1)) + '</p>']
 if PEN:
-    key_lines.append(f'                        <p class="rs-key-text">Penalties: false start &minus;{PEN["false-start"]}. Lane, baton and obstruction violations &minus;{PEN["lane"]}.</p>')
+    key_lines.append(f'                        <p class="rs-key-text">Penalties: false start &minus;{PEN["false-start"]}. Lane, baton, and obstruction violations &minus;{PEN["lane"]}.</p>')
 key_lines.append('                        <p class="rs-key-text">A team that does not start or finish an event scores last-place points.</p>')
 key_lines = '\n'.join(key_lines)
 n_athletes = meet['n_athletes']
@@ -303,7 +303,7 @@ page = f'''<!DOCTYPE html>
                     <a href="format.html" class="nav-link">Format</a>
                     <a href="schedule.html" class="nav-link active">Events</a>
                     <a href="contact.html" class="nav-link">Contact</a>
-                    <button class="nav-cta" type="button" id="nav-stay-updated">Stay Updated</button>
+                    <a href="https://velox-1s-newsletter.beehiiv.com/?utm_source=velox1.com&amp;utm_medium=website&amp;utm_campaign=nav" class="nav-cta" id="nav-stay-updated" target="_blank" rel="noopener noreferrer">Stay Updated</a>
                 </div>
                 <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
                     <div class="hamburger"></div>
@@ -439,33 +439,6 @@ page = f'''<!DOCTYPE html>
         </div>
     </footer>
 
-    <!-- Modal for Stay Updated Form -->
-    <div class="modal-overlay" id="stay-updated-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">Be First to Updates</h3>
-                <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p class="modal-subtitle">Get notified about future events and league updates</p>
-                <form class="modal-form" id="modal-stay-updated-form" action="https://formspree.io/f/xrblajqg" method="POST">
-                    <div class="form-group">
-                        <label for="modal-name" class="form-label">Name</label>
-                        <input type="text" id="modal-name" name="name" class="form-input" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="modal-email" class="form-label">Email</label>
-                        <input type="email" id="modal-email" name="email" class="form-input" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="modal-zipcode" class="form-label">Zip Code <span class="field-optional">(Optional)</span></label>
-                        <input type="text" id="modal-zipcode" name="zipcode" class="form-input" placeholder="Your Zip Code" inputmode="numeric" pattern="[0-9]{{5}}" maxlength="5">
-                    </div>
-                    <button type="submit" class="modal-submit-button">Stay Updated</button>
-                </form>
-            </div>
-        </div>
-    </div>
 
     <script id="rs-chart-data" type="application/json">{json.dumps(chart_data)}</script>
     <script src="results.js"></script>

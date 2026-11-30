@@ -7866,3 +7866,38 @@ h1, h2, h3, h4 {
 @media (max-width: 768px) {
     .rs-standings { min-width: calc(74px + var(--rs-teams, 5) * 52px); }
 }
+
+/* ── Newsletter (beehiiv) + Instagram-only socials ── */
+a.nav-cta { display: inline-block; text-decoration: none; text-align: center; }
+.join-newsletter-eyebrow {
+    position: relative;
+    z-index: 2;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64E2D3;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+.join-newsletter .form-subtitle { margin-bottom: 0; }
+.join-newsletter .stay-updated-button,
+.whats-next-newsletter .stay-updated-button { display: flex; align-items: center; justify-content: center; }
+.whats-next-newsletter .whats-next-form-label { margin-bottom: 14px; }
+.whats-next-newsletter-text {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(8, 10, 11, 0.72);
+}
+
+.social-grid.social-grid--single { grid-template-columns: 1fr; margin: 0; width: 100%; max-width: 340px; }
+.social-grid--single .social-grid-item { flex-direction: row; justify-content: flex-start; gap: 18px; padding: 20px 24px; }
+.social-grid--single .social-grid-icon { width: 48px; height: 48px; }
+.social-grid-text { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.social-grid-handle { font-family: 'Roboto Mono', monospace; font-size: 15px; font-weight: 700; color: #E7E3E9; }
+
+.contact-social-grid.contact-social-grid--single { grid-template-columns: 1fr; }
+.contact-social-grid--single .contact-social-item { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 14px 18px; }
+.contact-social-text { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.contact-social-handle { font-family: 'Roboto Mono', monospace; font-size: 14px; font-weight: 700; color: #080A0B; }
