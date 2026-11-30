@@ -7901,3 +7901,47 @@ a.nav-cta { display: inline-block; text-decoration: none; text-align: center; }
 .contact-social-grid--single .contact-social-item { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 14px 18px; }
 .contact-social-text { display: flex; flex-direction: column; gap: 2px; text-align: left; }
 .contact-social-handle { font-family: 'Roboto Mono', monospace; font-size: 14px; font-weight: 700; color: #080A0B; }
+
+/* ── Race Roulette Simulator (Format page, roulette.js) ──
+   The card is one SVG drawn in the app's 1080 x 1350 coordinates, so it keeps the share card's
+   exact proportions at any size. */
+.spin { width: 100%; max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.spin-card { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350; border-radius: 14px; border: 1px solid rgba(231, 227, 233, 0.08); }
+.spin-ground { fill: #080A0B; }
+.spin-brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 54px; letter-spacing: 4px; fill: #E7E3E9; }
+.spin-meet { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 4px; fill: #64E2D3; }
+.spin-small { font-family: 'Roboto Mono', monospace; font-weight: 500; font-size: 18px; letter-spacing: 5px; fill: #A9ABAD; }
+.spin-eyebrow { font-family: 'Roboto Mono', monospace; font-weight: 500; font-size: 30px; letter-spacing: 10px; fill: #64E2D3; }
+.spin-foot { font-family: 'Roboto Mono', monospace; font-weight: 500; font-size: 24px; letter-spacing: 7px; fill: rgba(231, 227, 233, 0.62); }
+.spin-item { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; fill: #E7E3E9; }
+.spin-card.is-landed .spin-pulse { animation: spinLand 0.6s ease-out; }
+@keyframes spinLand {
+    0% { opacity: 0.55; stroke-width: 6px; }
+    100% { opacity: 0; stroke-width: 44px; }
+}
+.spin-result { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.spin-button {
+    min-width: 220px;
+    padding: 16px 36px;
+    background: #64E2D3;
+    color: #080A0B;
+    border: 2px solid #64E2D3;
+    border-radius: 8px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.spin-button:hover:not(:disabled), .spin-button:focus-visible { background: transparent; color: #64E2D3; outline: none; }
+.spin-button:disabled { opacity: 0.55; cursor: default; }
+
+.points-note {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.7;
+    margin-top: 14px;
+}
