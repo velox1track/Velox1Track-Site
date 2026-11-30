@@ -7,7 +7,7 @@
     if (!root) return;
     var NS = 'http://www.w3.org/2000/svg';
 
-    // Default Velox 1 event list (the Race Lineup), in reel order.
+    // Default Velox 1 event list (the Event Pool), in reel order.
     var EVENTS = ['50M', '100M', '200M', '300M', '400M', '500M', '600M', '800M', '1.2KM', '1 MILE', '2KM', '2.4KM',
                   '4x100', '4x200', '4x400', '100-100-200-400', '200-200-400-800'];
     var FIRST_RELAY = EVENTS.indexOf('4x100');

@@ -5360,7 +5360,7 @@ h1, h2, h3, h4 {
     color: rgba(8, 10, 11, 0.35);
 }
 
-/* ── Race Lineup — white, photo cards ── */
+/* ── Event Pool: white, photo cards ── */
 .format-page .event-types {
     background: #ffffff;
     border-bottom: 1px solid #ebebeb;
@@ -7944,4 +7944,13 @@ a.nav-cta { display: inline-block; text-decoration: none; text-align: center; }
     line-height: 1.6;
     opacity: 0.7;
     margin-top: 14px;
+}
+
+/* Format page: note under the Event Pool heading */
+.format-page .event-types .lineup-note {
+    color: rgba(8, 10, 11, 0.62);
+    text-align: center;
+    max-width: 720px;
+    margin: -28px auto 40px;
+    font-size: 14px;
 }
