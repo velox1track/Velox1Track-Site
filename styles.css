@@ -7961,3 +7961,79 @@ a.nav-cta { display: inline-block; text-decoration: none; text-align: center; }
     margin: -28px auto 40px;
     font-size: 14px;
 }
+
+/* ── Latest meet strip (home page, under the About cards) ── */
+.latest-meet {
+    background: #0c0c0c;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.latest-meet-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+}
+
+.latest-meet-eyebrow {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64E2D3;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.latest-meet-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 2.6vw, 32px);
+    color: #E7E3E9;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+}
+
+.latest-meet-meta {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+    color: rgba(231, 227, 233, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.latest-meet-cta {
+    flex-shrink: 0;
+    display: inline-block;
+    background: #64E2D3;
+    color: #080A0B;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.latest-meet-cta:hover,
+.latest-meet-cta:focus-visible {
+    background: #E7E3E9;
+    color: #080A0B;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+    .latest-meet-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 20px;
+    }
+}
