@@ -148,6 +148,14 @@ def chip(team):
 events = meet['events']
 teams = meet['teams']
 per_event = {t: [] for t in teams}
+# Mention double runners only if someone ran two individual events
+_ran = {}
+for _e in events:
+    if not _e['relay']:
+        for _r in _e['results']:
+            if _r['runners']:
+                _ran[_r['runners'][0]] = _ran.get(_r['runners'][0], 0) + 1
+DOUBLE_NOTE = ' Teams with fewer athletes had one athlete run twice.' if any(v > 1 for v in _ran.values()) else ''
 event_blocks = []
 leaders = []
 running = {t: 0 for t in teams}
@@ -365,7 +373,7 @@ page = f'''<!DOCTYPE html>
             <div class="rs-container">
                 <div class="rs-section-head" data-reveal>
                     <h2 class="rs-section-title">Final Standings</h2>
-                    <p class="rs-section-sub">Events in the order they were drawn. <span class="rs-lead-key">Teal</span> <span class="rs-view-text" data-view="running">marks the leader.</span><span class="rs-view-text" data-view="per-event" hidden>marks the top score in each event.</span> <span class="rs-champ-note">{chip(champ)}Team {champ} wins with {totals[champ]} points.</span></p>
+                    <p class="rs-section-sub">Events in the order they were revealed. <span class="rs-lead-key">Teal</span> <span class="rs-view-text" data-view="running">marks the leader.</span><span class="rs-view-text" data-view="per-event" hidden>marks the top score in each event.</span> <span class="rs-champ-note">{chip(champ)}Team {champ} wins with {totals[champ]} points.</span></p>
                 </div>
                 <div class="rs-toggle" role="group" aria-label="Standings view" data-reveal>
                     <button type="button" class="rs-toggle-btn is-active" data-view="running" aria-pressed="true">Running Total</button>
@@ -397,7 +405,7 @@ page = f'''<!DOCTYPE html>
             <div class="rs-container">
                 <div class="rs-section-head" data-reveal>
                     <h2 class="rs-section-title">Event by Event</h2>
-                    <p class="rs-section-sub">Each event was revealed at random, one at a time. Every team picked one athlete to run it.</p>
+                    <p class="rs-section-sub">Events were drawn at random and revealed one at a time. For each one, every team picked one athlete to run it.{DOUBLE_NOTE}</p>
                 </div>
 {chr(10).join(event_blocks)}
             </div>
