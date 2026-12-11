@@ -184,6 +184,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
             
+            // Email subject line, e.g. "Velox 1 Website: Racing at a Meet"
+            const subjectField = this.querySelector('#contact-email-subject');
+            if (subjectField) {
+                subjectField.value = 'Velox 1 Website: ' + subject;
+            }
+
             // Show loading state
             const submitButton = this.querySelector('button[type="submit"]');
             const originalText = submitButton.textContent;
