@@ -31,24 +31,24 @@ TIMES_RR2 = {
 }
 
 # Race Roulette No. 1 (Aug 1, 2026), typed from Fast Feet "Results (2).pdf" in run order.
-# Corrections confirmed by RJ (2026-11-29): TeamBlue = Royal; "TeamPink" Alfred Williams ran for Yellow;
+# Corrections confirmed by RJ (2026-11-29): TeamBlue = Carolina (light blue; RJ 2026-12-11, was Royal); "TeamPink" Alfred Williams ran for Yellow;
 # "yel, quante" = Quante Walker; "Unknown, Alina" = Alina Varpiotaite; "johnson, tristine" = Tristine Johnson;
 # "JovanDavis, Dominique" = Dominique Davis (same athlete as Oct 17). No penalties were called.
 # DNS/DNF scores as last place. Relay runners were not recorded; 2 relay runners ran no other event.
 RR1_EVENTS = [
-    ('100m', [('Reggie Graham', 'Green', '12.40'), ('Christian Fermin', 'Royal', '13.61'),
+    ('100m', [('Reggie Graham', 'Green', '12.40'), ('Christian Fermin', 'Carolina', '13.61'),
               ('Alfred Williams', 'Yellow', '14.82'), ('Jessica Amofa', 'Orange', '14.84')]),
-    ('800m', [('KaRon White', 'Royal', '2:26.42'), ('Lorenzo Quichocho', 'Orange', '2:30.00'),
+    ('800m', [('KaRon White', 'Carolina', '2:26.42'), ('Lorenzo Quichocho', 'Orange', '2:30.00'),
               ('Lillian Mercado', 'Green', '3:58.72'), ('Quante Walker', 'Yellow', '5:53.65')]),
-    ('50m', [('Lauren Evler', 'Royal', '7.52'), ('Jessica Perry', 'Yellow', '7.56'),
+    ('50m', [('Lauren Evler', 'Carolina', '7.52'), ('Jessica Perry', 'Yellow', '7.56'),
              ('Kristen Akialis', 'Green', '8.07'), ('William Orgertrice', 'Orange', '8.17')]),
     ('1600m', [('Dominique Davis', 'Orange', '5:58.22'), ('Benaja Denis', 'Green', '6:15.40'),
-               ('KaRon White', 'Royal', '6:16.31'), ('E Hunt', 'Yellow', '6:29.04')]),
-    ('500m', [('Tristan Fite', 'Royal', '1:18.18'), ('Alina Varpiotaite', 'Orange', '1:26.09'),
+               ('KaRon White', 'Carolina', '6:16.31'), ('E Hunt', 'Yellow', '6:29.04')]),
+    ('500m', [('Tristan Fite', 'Carolina', '1:18.18'), ('Alina Varpiotaite', 'Orange', '1:26.09'),
               ('Tristine Johnson', 'Green', '1:46.10'), ('Sarah Hartman', 'Yellow', '1:59.07')]),
     ('300m', [('John Orukpe', 'Yellow', '38.60'), ('Henry Young', 'Green', '39.71'),
-              ('Lorenzo Quichocho', 'Orange', '44.96'), ('Marcus Chambers', 'Royal', 'DNF')]),
-    ('4x200', [(None, 'Royal', '1:46.86'), (None, 'Green', '1:47.67'),
+              ('Lorenzo Quichocho', 'Orange', '44.96'), ('Marcus Chambers', 'Carolina', 'DNF')]),
+    ('4x200', [(None, 'Carolina', '1:46.86'), (None, 'Green', '1:47.67'),
                (None, 'Orange', '2:02.92'), (None, 'Yellow', '2:03.41')]),
 ]
 RR1_RELAY_ONLY_ATHLETES = 2
@@ -102,7 +102,7 @@ def load_rr1():
     names = {who for _, rows in RR1_EVENTS for who, _, _ in rows if who}
     return {
         'num': 1, 'date_long': 'August 1, 2026', 'date_short': 'Aug 1, 2026',
-        'teams': ['Royal', 'Green', 'Orange', 'Yellow'],
+        'teams': ['Carolina', 'Green', 'Orange', 'Yellow'],
         'scoring': [10, 5, 4, -5],
         'penalties': None,
         'events': events,
@@ -290,7 +290,19 @@ page = f'''<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Race Roulette No. {NUM} Results - Velox 1</title>
-    <meta name="description" content="Full results from Velox 1 Race Roulette No. {NUM} on {DATE_LONG} in Atlanta: team standings, event-by-event points and official times.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta name="description" content="Full results from Velox 1 Race Roulette No. {NUM} in Atlanta on {DATE_LONG}: team standings, event-by-event points, and official times.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Velox 1">
+    <meta property="og:title" content="Race Roulette No. {NUM} Results - Velox 1">
+    <meta property="og:description" content="Full results from Velox 1 Race Roulette No. {NUM} in Atlanta on {DATE_LONG}: team standings, event-by-event points, and official times.">
+    <meta property="og:url" content="https://velox1.com/race-roulette-{NUM}-results.html">
+    <meta property="og:image" content="https://velox1.com/images/share-results-{NUM}.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Athletes at Velox 1 Race Roulette No. {NUM}">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,800;1,800;1,900&family=Roboto:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
