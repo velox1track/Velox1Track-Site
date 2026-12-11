@@ -6476,18 +6476,24 @@ h1, h2, h3, h4 {
 
 /* ── Past Events label ── */
 .past-events-label {
-    background: #111111;
-    padding: 16px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: #0c0c0c;
+    padding: 80px 0 0;
 }
 
+/* Matches the "Upcoming Meets" heading, in white on the dark band */
 .past-events-heading {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    color: rgba(231, 227, 233, 0.40);
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 3vw, 36px);
+    color: #ffffff;
     text-transform: uppercase;
-    letter-spacing: 3px;
+    letter-spacing: -0.3px;
+    margin: 0;
+}
+
+/* First recap sits right under the Past Meets heading */
+#race-roulette-2-recap .trial-recap-header {
+    padding-top: 48px;
 }
 
 /* ── Responsive upcoming events ── */
