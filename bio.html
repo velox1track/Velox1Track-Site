@@ -166,10 +166,40 @@
         }
 
         /* ---- Contact Bar ---- */
-        .bio-contact-bar {
-            background: #111111;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
-            padding: var(--spacing-sm) var(--spacing-md);
+        .bio-contact-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 760px;
+            margin: 28px auto 8px;
+        }
+
+        .bio-save-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-primary);
+            color: #0c0c0c;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition-fast);
+        }
+
+        .bio-save-contact:hover {
+            background: #2BB3A3;
+        }
+
+        .bio-save-contact svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
 
         .bio-contact-inner {
@@ -258,7 +288,10 @@
             }
 
             .bio-contact-inner {
-                gap: 10px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px 12px;
+                width: 100%;
             }
 
             .bio-contact-divider {
@@ -266,6 +299,10 @@
             }
 
             .bio-contact-item {
+                justify-content: center;
+            }
+
+            .bio-save-contact {
                 width: 100%;
                 justify-content: center;
             }
@@ -320,6 +357,65 @@
     <div class="bio-hero">
         <h1 class="bio-name">Rilwan &ldquo;RJ&rdquo; Alowonle Jr</h1>
         <p class="bio-title-tag">Founder &amp; CEO, Velox 1</p>
+
+        <!-- Contact: digital business card -->
+        <div class="bio-contact-block">
+            <a href="rj-alowonle.vcf" class="bio-save-contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <line x1="19" y1="8" x2="19" y2="14"/>
+                    <line x1="22" y1="11" x2="16" y2="11"/>
+                </svg>
+                Save Contact
+            </a>
+            <div class="bio-contact-inner">
+
+                <!-- Phone -->
+                <a href="tel:+16512303019" class="bio-contact-item underline-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.82 12 19.79 19.79 0 0 1 1.72 3.4 2 2 0 0 1 3.69 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    651-230-3019
+                </a>
+
+                <span class="bio-contact-divider" aria-hidden="true">|</span>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/rjalowonle/" onclick="openLinkedIn(event)" rel="noopener noreferrer" class="bio-contact-item underline-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                        <rect x="2" y="9" width="4" height="12"/>
+                        <circle cx="4" cy="4" r="2"/>
+                    </svg>
+                    LinkedIn
+                </a>
+
+                <span class="bio-contact-divider" aria-hidden="true">|</span>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/rjalowonle/" onclick="openSocialApp(event)" rel="noopener noreferrer" class="bio-contact-item underline-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                    Instagram
+                </a>
+
+                <span class="bio-contact-divider" aria-hidden="true">|</span>
+
+                <!-- Email -->
+                <a href="mailto:rj@velox1.com" class="bio-contact-item underline-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    rj@velox1.com
+                </a>
+
+            </div>
+        </div>
     </div>
 
     <!-- Photo + Bio Text -->
@@ -340,14 +436,13 @@
         <div class="bio-text-col">
             <p class="bio-body-text">
                 From the starting blocks for Team Nigeria to the boardrooms of Deloitte, RJ has
-                spent his career mastering both elite competition and complex business strategy.
-                He is now bridging these two worlds through Velox 1, a startup dedicated to the
-                total reinvention of the track and field fan experience.
+                spent his career in elite competition and business strategy. Through Velox 1, he
+                brings the two together with team-based track meets that anyone can sign up for.
             </p>
             <p class="bio-body-text">
-                RJ is uniquely qualified to lead this shift, combining the grit of a world-class
-                athlete with the analytical mindset of a management consultant to turn a sleeping
-                giant into a commercial powerhouse.
+                RJ pairs a pro athlete&rsquo;s feel for what makes racing exciting with a
+                consultant&rsquo;s discipline for building a business that lasts. His goal is to
+                make track and field as fun to run as it is to watch.
             </p>
 
             <!-- Triple Threat — on desktop these live inside the text column; on mobile they stack below -->
@@ -356,19 +451,19 @@
 
                     <div class="bio-bullet-card">
                         <p class="bio-bullet-text">
-                            <strong>Elite Pedigree:</strong> 7-Year Pro Hurdler (Team Nigeria) &amp; All-American (UNC).
+                            <strong>Track:</strong> 7-year pro hurdler for Team Nigeria and an All-American at UNC.
                         </p>
                     </div>
 
                     <div class="bio-bullet-card">
                         <p class="bio-bullet-text">
-                            <strong>Strategic Rigor:</strong> Deloitte Management Consultant (Customer &amp; Marketing).
+                            <strong>Strategy:</strong> Former management consultant at Deloitte (Customer &amp; Marketing).
                         </p>
                     </div>
 
                     <div class="bio-bullet-card">
                         <p class="bio-bullet-text">
-                            <strong>Operational Scale:</strong> Chick-fil-A Corporate Operations Consultant (Customer Experience &amp; Throughput).
+                            <strong>Operations:</strong> Corporate operations consultant at Chick-fil-A (Customer Experience &amp; Throughput).
                         </p>
                     </div>
 
@@ -378,55 +473,6 @@
 
     </div>
 
-    <!-- Contact Bar -->
-    <footer class="bio-contact-bar">
-        <div class="bio-contact-inner">
-
-            <!-- Phone -->
-            <a href="tel:+16512303019" class="bio-contact-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.82 12 19.79 19.79 0 0 1 1.72 3.4 2 2 0 0 1 3.69 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-                651-230-3019
-            </a>
-
-            <span class="bio-contact-divider" aria-hidden="true">|</span>
-
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/rjalowonle/" onclick="openLinkedIn(event)" rel="noopener noreferrer" class="bio-contact-item underline-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                    <rect x="2" y="9" width="4" height="12"/>
-                    <circle cx="4" cy="4" r="2"/>
-                </svg>
-                LinkedIn
-            </a>
-
-            <span class="bio-contact-divider" aria-hidden="true">|</span>
-
-            <!-- Instagram -->
-            <a href="https://www.instagram.com/rjalowonle/" onclick="openSocialApp(event)" rel="noopener noreferrer" class="bio-contact-item underline-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                </svg>
-                Instagram
-            </a>
-
-            <span class="bio-contact-divider" aria-hidden="true">|</span>
-
-            <!-- Email -->
-            <a href="mailto:rj@velox1.com" class="bio-contact-item underline-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                </svg>
-                rj@velox1.com
-            </a>
-
-        </div>
-    </footer>
 
 
     <script src="Script.js"></script>
